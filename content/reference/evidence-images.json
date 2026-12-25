@@ -1,0 +1,34 @@
+{
+  "hatobaza": {
+    "m42": "evidence-images/hatobaza/m42.svg",
+    "receiptDesk": "evidence-images/hatobaza/receiptDesk.svg",
+    "bridgePlaquesClue": "evidence-images/hatobaza/bridgePlaquesClue.svg",
+    "m179": "evidence-images/hatobaza/m179.svg",
+    "receiptSigned": "evidence-images/hatobaza/receiptSigned.svg",
+    "sealed05": "evidence-images/hatobaza/sealed05.svg",
+    "publicLetterRef": "evidence-images/hatobaza/publicLetterRef.svg",
+    "m303": "evidence-images/hatobaza/m303.svg",
+    "m325": "evidence-images/hatobaza/m325.svg",
+    "deductionMemo": "evidence-images/hatobaza/deductionMemo.svg"
+  },
+  "yoimachi": {
+    "m61": "evidence-images/yoimachi/m61.svg",
+    "m129": "evidence-images/yoimachi/m129.svg",
+    "m191": "evidence-images/yoimachi/m191.svg",
+    "ownerOfTag": "evidence-images/yoimachi/ownerOfTag.svg",
+    "m257": "evidence-images/yoimachi/m257.svg",
+    "oneDoor": "evidence-images/yoimachi/oneDoor.svg",
+    "m327": "evidence-images/yoimachi/m327.svg"
+  },
+  "odaiba": {
+    "album": "evidence-images/odaiba/album.svg",
+    "shoreThree": "evidence-images/odaiba/shoreThree.svg",
+    "shoreGen": "evidence-images/odaiba/shoreGen.svg",
+    "genNote": "evidence-images/odaiba/genNote.svg",
+    "buntaNote": "evidence-images/odaiba/buntaNote.svg",
+    "aboard": "evidence-images/odaiba/aboard.svg",
+    "key402": "evidence-images/odaiba/key402.svg",
+    "ring": "evidence-images/odaiba/ring.svg",
+    "confession": "evidence-images/odaiba/confession.svg"
+  }
+}

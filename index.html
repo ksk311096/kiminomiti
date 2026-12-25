@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1a16">
+<meta name="description" content="三つの物語から選んで遊べる、日本語の街歩き音声ドラマ。試遊無料・ログイン不要。">
+<title>街歩き音声ドラマ — 三つの物語</title>
+<meta name="claude:search" content="三つの物語から選んで遊ぶ、日本語の街歩き型の音声ドラマ。スマホ縦画面で一枠ずつ会話を読み、タップで文字送りか自動で文字送りかを、音なし・音ありそれぞれで選べる。分岐や謎解き、証拠帳、用語の字引き、読んだ内容に応じて育つ人物相関図があり、漢字には総ルビが付く。ノベルゲームやアドベンチャーゲームに近い遊び方。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%239e1f17%22/%3E%3Crect x=%225%22 y=%223%22 width=%226%22 height=%223%22 fill=%22%23222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home" class="notice-open">
+<!-- 開くたびに、作品選択や音声より先に出す注意（確認するまでは無音。確認の操作では音を出さない） -->
+<div id="startNotice" class="start-notice" role="dialog" aria-modal="true" aria-labelledby="startNoticeHeading">
+  <div class="start-notice-inner">
+    <h2 id="startNoticeHeading">ご利用の前に</h2>
+    <p>このコンテンツは音がでます。ご注意ください。</p>
+    <p>周囲に気を付けてお楽しみください。</p>
+    <button type="button" id="noticeOk" class="primary big">確認しました</button>
+  </div>
+</div>
+<a class="skip" href="#main">本文へ移動</a>
+<header id="topbar" hidden>
+  <div class="toprow"><button type="button" id="homeLink" class="homelink">作品選択へ</button><p class="chap" id="chapterLabel"></p></div>
+  <nav class="tools" aria-label="道具">
+    <button type="button" data-panel="evidence">証拠帳</button>
+    <button type="button" data-panel="glossary" id="glossaryBtn">字引き</button>
+    <button type="button" data-panel="relations" id="relationsBtn">相関図</button>
+    <button type="button" data-panel="extras" id="extrasBtn">寄り道<span class="badge" id="extrasBadge" hidden></span></button>
+    <button type="button" data-panel="backlog">読み返し</button>
+    <button type="button" data-panel="move"><span id="moveBtnLabel">移動</span></button>
+    <button type="button" data-panel="settings">設定</button>
+  </nav>
+</header>
+<div id="saveWarn" class="warnbar" role="alert" hidden></div>
+<div id="extraNotice" class="extra-notice" role="status" aria-live="polite" hidden></div>
+<main id="main" tabindex="-1"></main>
+<footer id="playbar" hidden>
+  <p id="audioMsg" class="audio-msg" role="status" aria-live="polite" hidden></p>
+  <div class="modes" id="modeGroup" role="radiogroup" aria-label="読み方">
+    <button type="button" role="radio" aria-checked="true" data-read-mode="tap"><span class="mode-how">タップで文字送り</span><span class="mode-sound">（音なし）</span></button>
+    <button type="button" role="radio" aria-checked="false" data-read-mode="tapvoice"><span class="mode-how">タップで文字送り</span><span class="mode-sound">（音あり）</span></button>
+    <button type="button" role="radio" aria-checked="false" data-read-mode="text"><span class="mode-how">自動で文字送り</span><span class="mode-sound">（音なし）</span></button>
+    <button type="button" role="radio" aria-checked="false" data-read-mode="voice"><span class="mode-how">自動で文字送り</span><span class="mode-sound">（音あり）</span></button>
+  </div>
+  <div class="bar">
+    <button type="button" id="pauseBtn" class="pause" hidden>一時停止</button>
+    <button type="button" id="ttsBtn" class="secondary tts-btn" hidden>読み上げ</button>
+    <div class="fontctl" role="group" aria-label="文字の大きさ">
+      <button type="button" id="fontDown" aria-label="文字を小さく">A−</button>
+      <button type="button" id="fontUp" aria-label="文字を大きく">A＋</button>
+    </div>
+    <button type="button" id="nextBtn" class="next">次へ</button>
+  </div>
+</footer>
+<audio id="voice" preload="none"></audio>
+<div id="confirmBox" class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg" hidden>
+  <div class="confirm-inner"><p id="confirmMsg"></p>
+    <div class="row"><button type="button" class="secondary" id="confirmCancel">やめる</button><button type="button" class="primary" id="confirmOk">はい</button></div></div>
+</div>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="panel-inner">
+    <div class="panel-head"><h2 id="panelTitle" tabindex="-1"></h2><button type="button" id="panelClose">閉じる</button></div>
+    <div id="panelBody"></div>
+  </div>
+</div>
+<noscript><p>このページを遊ぶには JavaScript を有効にしてください。</p></noscript>
+<script src="js/data-hatobaza.js"></script>
+<script src="js/data-yoimachi.js"></script>
+<script src="js/data-odaiba.js"></script>
+<script src="js/reading-hatobaza.js"></script>
+<script src="js/reading-yoimachi.js"></script>
+<script src="js/reading-odaiba.js"></script>
+<script src="js/book-hatobaza.js"></script>
+<script src="js/book-yoimachi.js"></script>
+<script src="js/book-odaiba.js"></script>
+<script src="js/know-hatobaza.js"></script>
+<script src="js/know-yoimachi.js"></script>
+<script src="js/know-odaiba.js"></script>
+<script src="js/tracks-hatobaza.js"></script>
+<script src="js/tracks-yoimachi.js"></script>
+<script src="js/tracks-odaiba.js"></script>
+<script src="js/ruby-ui.js"></script>
+<script src="js/ruby-hatobaza.js"></script>
+<script src="js/ruby-yoimachi.js"></script>
+<script src="js/ruby-odaiba.js"></script>
+<script src="js/ruby.js"></script>
+<script src="js/reference-data.js"></script>
+<script src="js/presentation-hatobaza.js"></script>
+<script src="js/presentation-yoimachi.js"></script>
+<script src="js/presentation-odaiba.js"></script>
+<script src="config/venues.js"></script>
+<script src="config/venues.test.js"></script>
+<script src="audio/manifest.js"></script>
+<script src="js/visible-units.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/venue-check.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/playback.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/reader-cues.js"></script>
+<script src="js/reader-figures.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

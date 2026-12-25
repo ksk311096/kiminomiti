@@ -1,0 +1,259 @@
+{
+  "hatobaza": {
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "序章　俺の声だ",
+        "firstParagraph": 11,
+        "lastParagraph": 68,
+        "subheadings": []
+      },
+      {
+        "id": "ch1",
+        "title": "第一章　七時十二分の待ち合わせ",
+        "firstParagraph": 69,
+        "lastParagraph": 116,
+        "subheadings": []
+      },
+      {
+        "id": "ch2",
+        "title": "第二章　半分だけの味",
+        "firstParagraph": 117,
+        "lastParagraph": 185,
+        "subheadings": []
+      },
+      {
+        "id": "ch3",
+        "title": "第三章　橋の上では届かない",
+        "firstParagraph": 186,
+        "lastParagraph": 270,
+        "subheadings": [
+          219,
+          234
+        ]
+      },
+      {
+        "id": "ch4",
+        "title": "第四章　袖から返った台詞",
+        "firstParagraph": 271,
+        "lastParagraph": 320,
+        "subheadings": []
+      },
+      {
+        "id": "ch5",
+        "title": "第五章　今度は聞く",
+        "firstParagraph": 321,
+        "lastParagraph": 376,
+        "subheadings": []
+      },
+      {
+        "id": "ending:A",
+        "title": "結末A　椅子半分の舞台",
+        "firstParagraph": 378,
+        "lastParagraph": 402,
+        "subheadings": []
+      },
+      {
+        "id": "ending:B",
+        "title": "結末B　二人分の署名",
+        "firstParagraph": 403,
+        "lastParagraph": 422,
+        "subheadings": []
+      },
+      {
+        "id": "ending:C",
+        "title": "結末C　明日も録る？",
+        "firstParagraph": 423,
+        "lastParagraph": 444,
+        "subheadings": []
+      }
+    ],
+    "extraParentChapter": {
+      "walk1": "ch0",
+      "walk2": "ch0",
+      "walk3": "ch1",
+      "walk4": "ch2",
+      "walk5": "ch3",
+      "walk6": "ch3"
+    }
+  },
+  "yoimachi": {
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "序　五つ目の椀",
+        "firstParagraph": 14,
+        "lastParagraph": 68,
+        "subheadings": []
+      },
+      {
+        "id": "ch1",
+        "title": "一　舟一艘ぶんの部屋",
+        "firstParagraph": 71,
+        "lastParagraph": 151,
+        "subheadings": []
+      },
+      {
+        "id": "ch2",
+        "title": "二　柱の三本傷",
+        "firstParagraph": 153,
+        "lastParagraph": 224,
+        "subheadings": [
+          197,
+          211
+        ]
+      },
+      {
+        "id": "ch3",
+        "title": "三　御池の水鏡",
+        "firstParagraph": 227,
+        "lastParagraph": 280,
+        "subheadings": []
+      },
+      {
+        "id": "ch4",
+        "title": "四　裏から見た穴",
+        "firstParagraph": 282,
+        "lastParagraph": 335,
+        "subheadings": []
+      },
+      {
+        "id": "ch5",
+        "title": "五　おかえりの稽古",
+        "firstParagraph": 338,
+        "lastParagraph": 393,
+        "subheadings": [
+          359,
+          367,
+          377
+        ]
+      },
+      {
+        "id": "ending:A",
+        "title": "結末一　納め先のない半纏",
+        "firstParagraph": 396,
+        "lastParagraph": 412,
+        "subheadings": []
+      },
+      {
+        "id": "ending:B",
+        "title": "結末二　弟と書かないで",
+        "firstParagraph": 414,
+        "lastParagraph": 429,
+        "subheadings": []
+      },
+      {
+        "id": "ending:C",
+        "title": "結末三　餅はまだ焼けない",
+        "firstParagraph": 431,
+        "lastParagraph": 445,
+        "subheadings": []
+      }
+    ],
+    "extraParentChapter": {
+      "walk1": "ch0",
+      "walk2": "ch0",
+      "walk3": "ch1",
+      "walk4": "ch2",
+      "walk5": "ch3",
+      "walk6": "ch4"
+    }
+  },
+  "odaiba": {
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "序　いなかったやつが真ん中にいる",
+        "sections": [
+          "start"
+        ]
+      },
+      {
+        "id": "ch1",
+        "title": "第一章　海のある食卓",
+        "sections": [
+          "sand"
+        ]
+      },
+      {
+        "id": "ch2",
+        "title": "第二章　四等分の下手なやつ",
+        "sections": [
+          "lunch"
+        ]
+      },
+      {
+        "id": "ch3",
+        "title": "第三章　乗るほうと、残るほう",
+        "sections": [
+          "boat"
+        ]
+      },
+      {
+        "id": "ch4",
+        "title": "第四章　黄色い輪",
+        "sections": [
+          "keys",
+          "a",
+          "b",
+          "turn"
+        ]
+      },
+      {
+        "id": "ch5",
+        "title": "第五章　さよならにかかった時間",
+        "sections": [
+          "statue"
+        ]
+      },
+      {
+        "id": "ch6",
+        "title": "第六章　橋の重さ",
+        "sections": [
+          "bench",
+          "fa",
+          "fb"
+        ]
+      },
+      {
+        "id": "ending:h1",
+        "title": "結末　日曜、パンひとつ",
+        "sections": [
+          "h1"
+        ]
+      },
+      {
+        "id": "ending:d1",
+        "title": "結末　宛先から、一人消す",
+        "sections": [
+          "d1"
+        ]
+      },
+      {
+        "id": "ending:h2",
+        "title": "結末　海に背を向けた記念写真",
+        "sections": [
+          "h2"
+        ]
+      },
+      {
+        "id": "ending:d2",
+        "title": "結末　正しい写真の、間違いのない説明",
+        "sections": [
+          "d2"
+        ]
+      }
+    ],
+    "extraParentChapter": {
+      "e1": "ch0",
+      "e2": "ch0",
+      "e3": "ch2",
+      "e4": "ch2",
+      "e5": "ch4",
+      "e6": "ch4",
+      "e7": "ch4",
+      "e8": "ch4"
+    },
+    "bonusParentChapter": "ch6"
+  }
+}
